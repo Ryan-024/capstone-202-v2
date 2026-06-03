@@ -11,7 +11,6 @@ type LinkItem = {
 
 const links: LinkItem[] = [
   { label: 'Portfolio', url: 'https://ryandampf.com', icon: 'mdi-briefcase-outline' },
-  { label: 'Dribbble', url: 'https://dribbble.com/ryandampf', icon: 'mdi-basketball' },
   { label: 'LinkedIn', url: 'https://linkedin.com/in/ryandampf', icon: 'mdi-linkedin' },
   { label: 'Email', url: 'mailto:hello@ryandampf.com', icon: 'mdi-email-outline' },
 ]
