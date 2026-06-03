@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted } from 'vue'
+import { useTheme } from 'vuetify'
 
 type LinkItem = {
   label: string
@@ -8,22 +9,21 @@ type LinkItem = {
 }
 
 const links: LinkItem[] = [
-  { label: 'Portfolio', href: 'https://ryandampf.com', icon: '◆' },
-  { label: 'Dribbble', href: 'https://dribbble.com/ryandampf', icon: '●' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/ryandampf', icon: '▮' },
-  { label: 'Email', href: 'mailto:hello@ryandampf.com', icon: '✉' },
+  { label: 'Portfolio', href: 'https://ryandampf.com', icon: 'mdi-briefcase-outline' },
+  { label: 'Dribbble', href: 'https://dribbble.com/ryandampf', icon: 'mdi-dribbble' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/ryandampf', icon: 'mdi-linkedin' },
+  { label: 'Email', href: 'mailto:hello@ryandampf.com', icon: 'mdi-email-outline' },
 ]
 
-const theme = ref<'dark' | 'light'>('dark')
+const theme = useTheme()
 
 function applyTheme(next: 'dark' | 'light') {
-  theme.value = next
-  document.documentElement.dataset.theme = next
+  theme.global.name.value = next
   localStorage.setItem('theme', next)
 }
 
 function toggleTheme() {
-  applyTheme(theme.value === 'dark' ? 'light' : 'dark')
+  applyTheme(theme.global.current.value.dark ? 'light' : 'dark')
 }
 
 onMounted(() => {
@@ -33,148 +33,49 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="page">
-    <button
-      class="theme-toggle"
-      type="button"
-      :aria-label="`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`"
-      @click="toggleTheme"
-    >
-      {{ theme === 'dark' ? '☀' : '☾' }}
-    </button>
+  <v-container class="fill-height" fluid>
+    <v-row justify="center" align="center" no-gutters class="w-100">
+      <v-col cols="12" sm="8" md="6" lg="4">
+        <v-card class="pa-6 text-center" rounded="lg">
+          <div class="d-flex justify-end">
+            <v-btn
+              icon
+              variant="text"
+              :aria-label="`Switch to ${theme.global.current.value.dark ? 'light' : 'dark'} mode`"
+              @click="toggleTheme"
+            >
+              <v-icon>{{
+                theme.global.current.value.dark ? 'mdi-weather-sunny' : 'mdi-weather-night'
+              }}</v-icon>
+            </v-btn>
+          </div>
 
-    <section class="card">
-      <div class="avatar" aria-hidden="true"></div>
-      <h1 class="name">Ryan Dampf</h1>
-      <p class="tagline">Designer &amp; developer crafting playful digital things.</p>
+          <v-avatar size="120" color="primary" class="mb-4">
+            <v-icon size="64">mdi-account</v-icon>
+          </v-avatar>
 
-      <ul class="links">
-        <li v-for="link in links" :key="link.label">
-          <a class="link" :href="link.href" target="_blank" rel="noopener noreferrer">
-            <span class="link-icon" aria-hidden="true">{{ link.icon }}</span>
-            <span class="link-label">{{ link.label }}</span>
-            <span class="link-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </main>
+          <h1 class="text-h4 mb-2">Ryan Dampf</h1>
+          <p class="text-body-2 text-medium-emphasis mb-6">
+            Designer &amp; developer crafting playful digital things.
+          </p>
+
+          <div class="d-flex flex-column ga-3">
+            <v-btn
+              v-for="link in links"
+              :key="link.label"
+              :href="link.href"
+              :prepend-icon="link.icon"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outlined"
+              size="large"
+              block
+            >
+              {{ link.label }}
+            </v-btn>
+          </div>
+        </v-card>
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
-
-<style scoped>
-.page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  position: relative;
-}
-
-.theme-toggle {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 1.1rem;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.theme-toggle:hover {
-  transform: rotate(20deg) scale(1.05);
-}
-
-.card {
-  width: 100%;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-}
-
-.avatar {
-  width: 120px;
-  height: 120px;
-  margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, var(--accent), #ffb27a);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-  filter: drop-shadow(0 8px 16px rgba(255, 120, 73, 0.25));
-}
-
-.name {
-  font-size: 2.25rem;
-  letter-spacing: 0.02em;
-}
-
-.tagline {
-  color: var(--muted);
-  margin-bottom: 1rem;
-  font-family: system-ui, sans-serif;
-  font-size: 0.95rem;
-}
-
-.links {
-  list-style: none;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.link {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.95rem 1.1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  color: var(--text);
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.link-icon {
-  color: var(--accent);
-  font-size: 1rem;
-}
-
-.link-label {
-  flex: 1;
-  text-align: left;
-}
-
-.link-arrow {
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.link:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 10px 24px rgba(255, 120, 73, 0.15);
-}
-
-.link:hover .link-arrow {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.link:active {
-  transform: translateY(0);
-}
-</style>
