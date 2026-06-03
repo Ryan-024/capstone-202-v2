@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useTheme } from 'vuetify'
+import LinkButton from '@/components/LinkButton.vue'
 
 type LinkItem = {
   label: string
-  href: string
+  url: string
   icon: string
 }
 
 const links: LinkItem[] = [
-  { label: 'Portfolio', href: 'https://ryandampf.com', icon: 'mdi-briefcase-outline' },
-  { label: 'Dribbble', href: 'https://dribbble.com/ryandampf', icon: 'mdi-dribbble' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/ryandampf', icon: 'mdi-linkedin' },
-  { label: 'Email', href: 'mailto:hello@ryandampf.com', icon: 'mdi-email-outline' },
+  { label: 'Portfolio', url: 'https://ryandampf.com', icon: 'mdi-briefcase-outline' },
+  { label: 'Dribbble', url: 'https://dribbble.com/ryandampf', icon: 'mdi-basketball' },
+  { label: 'LinkedIn', url: 'https://linkedin.com/in/ryandampf', icon: 'mdi-linkedin' },
+  { label: 'Email', url: 'mailto:hello@ryandampf.com', icon: 'mdi-email-outline' },
 ]
 
 const theme = useTheme()
@@ -60,19 +61,13 @@ onMounted(() => {
           </p>
 
           <div class="d-flex flex-column ga-3">
-            <v-btn
+            <LinkButton
               v-for="link in links"
               :key="link.label"
-              :href="link.href"
-              :prepend-icon="link.icon"
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="outlined"
-              size="large"
-              block
-            >
-              {{ link.label }}
-            </v-btn>
+              :label="link.label"
+              :url="link.url"
+              :icon="link.icon"
+            />
           </div>
         </v-card>
       </v-col>
