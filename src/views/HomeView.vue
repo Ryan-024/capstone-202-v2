@@ -2,6 +2,7 @@
 import { onMounted } from 'vue'
 import { useTheme } from 'vuetify'
 import LinkButton from '@/components/LinkButton.vue'
+import SocialIcons from '@/components/SocialIcons.vue'
 
 type LinkItem = {
   label: string
@@ -68,6 +69,8 @@ onMounted(() => {
               :icon="link.icon"
             />
           </div>
+
+          <SocialIcons class="mt-6" />
         </v-card>
       </v-col>
     </v-row>
